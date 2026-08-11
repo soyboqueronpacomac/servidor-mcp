@@ -1,8 +1,21 @@
 {
-  "name": "servicio-mcp",
-  "version": "0.0.1-alfa-1",
-  "description": "servidor de mcp",
+  "name": "servidor-mcp",
+  "module": "index.ts",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "mcp:server": "bun ./src/app/mcp/server.ts",
+    "mcp:inspect": "bunx @modelcontextprotocol/inspector bun ./src/app/mcp/server.ts"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
   "dependencies": {
-    "@anthropic-ai/sdk": "^0.116.0"
+    "@anthropic-ai/sdk": "^0.116.0",
+    "@modelcontextprotocol/sdk": "^1.30.0",
+    "zod": "^4.4.3"
   }
 }
